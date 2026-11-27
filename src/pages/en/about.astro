@@ -5,37 +5,6 @@ import Footer from '../../components/Footer.astro';
 import MobileActionBar from '../../components/MobileActionBar.astro';
 
 import filosofiaBg from '../../assets/evento.webp';
-
-// Selected real reviews translated to English
-const reviews = [
-  {
-    name: "Paolo A.",
-    text: "An excellent massage center in the heart of Cagliari! Refined, fragrant, and deeply relaxing atmosphere. I greatly appreciated Federica's professional approach and kindness. The treatment was flawless: intense yet delicate, perfect for regaining well-being and energy. Highly recommended!",
-    rating: 5
-  },
-  {
-    name: "Luigi V.",
-    text: "I had the pleasure of experiencing an Ayurvedic massage with Federica, and the experience was truly exceptional. From the very first moment, you feel great professionalism and passion. The treatment was deeply relaxing and effective in releasing tension and stress. Highly recommended!",
-    rating: 5
-  },
-  {
-    name: "Maurizio B.",
-    text: "Excellent holistic experience. Federica was skilled and professional. The facility is modern, clean, and well-organized. The massage menu is rich and innovative. I tried an Ayurvedic massage and it was 40 minutes of pure relaxation. Highly recommended!",
-    rating: 5
-  },
-  {
-    name: "Alessandro S.",
-    text: "Entering Ayuwellness means giving yourself a moment of true well-being. The studio is wonderful: warm, harmonious environments where every detail calls upon the relaxing atmosphere of Ayurvedic treatments. Federica is an exceptional professional!",
-    rating: 5
-  },
-  {
-    name: "Gloria P.",
-    text: "Wonderful experience, Federica is professional and friendly. I immediately felt at ease. I loved the leg and foot massage; she focused on every single part. I had never tried an Ayurvedic massage and I am so glad it was gifted to me. I will definitely come back!",
-    rating: 5
-  }
-];
-
-const duplicatedReviews = [...reviews, ...reviews];
 ---
 
 <Layout 
@@ -85,36 +54,6 @@ const duplicatedReviews = [...reviews, ...reviews];
         </div>
       </div>
     </section>
-
-    <!-- Automatic Review Carousel -->
-    <section class="reviews-section">
-      <div class="container">
-        <div class="reviews-header">
-          <span class="sub-badge">Testimonials</span>
-          <h2>Words from Our Guests</h2>
-          <p class="subtitle">The warmth and trust of those who chose our wellness rituals.</p>
-        </div>
-      </div>
-
-      <div class="carousel-container">
-        <div class="carousel-track">
-          {duplicatedReviews.map((review) => (
-            <div class="review-card">
-              <div class="stars">
-                {Array.from({ length: review.rating }).map(() => (
-                  <span class="star">★</span>
-                ))}
-              </div>
-              <p class="review-text">"{review.text}"</p>
-              <div class="review-author">
-                <strong>{review.name}</strong>
-                <span class="google-badge">Google Review</span>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
   </main>
 
   <Footer />
@@ -155,7 +94,7 @@ const duplicatedReviews = [...reviews, ...reviews];
   }
 
   .section {
-    padding: 4rem 0 2rem 0;
+    padding: 4rem 0 6rem 0;
     background-color: transparent;
   }
 
@@ -261,107 +200,6 @@ const duplicatedReviews = [...reviews, ...reviews];
     color: #fcfbfa;
   }
 
-  .reviews-section {
-    padding: 3rem 0 6rem 0;
-    background-color: transparent;
-    overflow: hidden;
-  }
-
-  .reviews-header {
-    text-align: center;
-    margin-bottom: 3rem;
-  }
-
-  .reviews-header h2 {
-    font-size: 2rem;
-    margin-bottom: 0.5rem;
-    color: #c4a724 !important;
-  }
-
-  .carousel-container {
-    width: 100%;
-    position: relative;
-    display: flex;
-    overflow: hidden;
-    mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
-    -webkit-mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
-  }
-
-  .carousel-track {
-    display: flex;
-    gap: 2.5rem;
-    width: max-content;
-    animation: scrollCarousel 35s linear infinite;
-  }
-
-  .carousel-container:hover .carousel-track {
-    animation-play-state: paused;
-  }
-
-  @keyframes scrollCarousel {
-    0% {
-      transform: translateX(0);
-    }
-    100% {
-      transform: translateX(calc(-50% - 1.25rem));
-    }
-  }
-
-  .review-card {
-    background-color: #faf8f5;
-    padding: 2.5rem;
-    border-radius: 20px;
-    box-shadow: 0 20px 40px rgba(44, 42, 41, 0.04);
-    width: 380px;
-    flex: 0 0 auto;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    border: none !important;
-    transition: transform 0.4s ease, box-shadow 0.4s ease;
-  }
-
-  .review-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 25px 50px rgba(196, 167, 36, 0.12);
-  }
-
-  .stars {
-    color: #c4a724;
-    font-size: 1.2rem;
-    letter-spacing: 2px;
-    margin-bottom: 1rem;
-  }
-
-  .review-text {
-    font-family: var(--font-serif);
-    font-style: italic;
-    color: var(--text-muted);
-    font-size: 1.05rem;
-    line-height: 1.7;
-    margin-bottom: 1.5rem;
-  }
-
-  .review-author {
-    display: flex;
-    flex-direction: column;
-    border-top: 1px solid rgba(196, 167, 36, 0.15);
-    padding-top: 1rem;
-  }
-
-  .review-author strong {
-    color: var(--text-main);
-    font-size: 0.95rem;
-  }
-
-  .google-badge {
-    font-size: 0.75rem;
-    color: var(--text-muted);
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    margin-top: 0.2rem;
-  }
-
   @media (max-width: 900px) {
     .grid-2 {
       grid-template-columns: 1fr;
@@ -369,13 +207,6 @@ const duplicatedReviews = [...reviews, ...reviews];
     }
     .mission-card {
       min-height: 350px;
-    }
-    .review-card {
-      width: 300px;
-      padding: 2rem;
-    }
-    .carousel-track {
-      animation-duration: 25s;
     }
   }
 </style>

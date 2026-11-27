@@ -34,6 +34,67 @@ const heroSlides = [
     title: "In-home Massages in Villasimius",
   },
 ];
+
+// Gift cards from WhatsApp Business catalog
+const catalogUrl = "https://wa.me/c/393270567128";
+
+const giftCards = [
+  {
+    title: "Gift Card - Golden",
+    price: "60,00 €",
+    subtitle: "Voucher worth 60.00 Euro to gift a moment of relaxation and Ayurvedic well-being.",
+    image: quieteBg.src,
+    cta: "Open in WhatsApp Catalog",
+    url: catalogUrl
+  },
+  {
+    title: "Gift Card - Platinum",
+    price: "100,00 €",
+    subtitle: "Voucher worth 100.00 Euro for tailored massages or holistic treatments.",
+    image: massaggiPersonalizzatiBg.src,
+    cta: "Open in WhatsApp Catalog",
+    url: catalogUrl
+  },
+  {
+    title: "Gift Card - Luxury",
+    price: "150,00 €",
+    subtitle: "Voucher worth 150.00 Euro for an exclusive and deeply regenerating wellness journey.",
+    image: shirodharaBg.src,
+    cta: "Open in WhatsApp Catalog",
+    url: catalogUrl
+  }
+];
+
+// Selected real reviews translated to English
+const reviews = [
+  {
+    name: "Paolo A.",
+    text: "An excellent massage center in the heart of Cagliari! Refined, fragrant, and deeply relaxing atmosphere. I greatly appreciated Federica's professional approach and kindness. The treatment was flawless: intense yet delicate, perfect for regaining well-being and energy. Highly recommended!",
+    rating: 5
+  },
+  {
+    name: "Luigi V.",
+    text: "I had the pleasure of experiencing an Ayurvedic massage with Federica, and the experience was truly exceptional. From the very first moment, you feel great professionalism and passion. The treatment was deeply relaxing and effective in releasing tension and stress. Highly recommended!",
+    rating: 5
+  },
+  {
+    name: "Maurizio B.",
+    text: "Excellent holistic experience. Federica was skilled and professional. The facility is modern, clean, and well-organized. The massage menu is rich and innovative. I tried an Ayurvedic massage and it was 40 minutes of pure relaxation. Highly recommended!",
+    rating: 5
+  },
+  {
+    name: "Alessandro S.",
+    text: "Entering Ayuwellness means giving yourself a moment of true well-being. The studio is wonderful: warm, harmonious environments where every detail calls upon the relaxing atmosphere of Ayurvedic treatments. Federica is an exceptional professional!",
+    rating: 5
+  },
+  {
+    name: "Gloria P.",
+    text: "Wonderful experience, Federica is professional and friendly. I immediately felt at ease. I loved the leg and foot massage; she focused on every single part. I had never tried an Ayurvedic massage and I am so glad it was gifted to me. I will definitely come back!",
+    rating: 5
+  }
+];
+
+const duplicatedReviews = [...reviews, ...reviews];
 ---
 
 <Layout title="Ayuwellness | Luxury for the Mind in Cagliari & Villasimius">
@@ -113,7 +174,7 @@ const heroSlides = [
               <div class="location-overlay"></div>
               <div class="location-content">
                 <h3>Cagliari</h3>
-                <p>The winter winter sanctuary of peace, where you can rediscover inner balance between city rhythms and personal care.</p>
+                <p>The winter sanctuary of peace, where you can rediscover inner balance between city rhythms and personal care.</p>
               </div>
             </div>
             <div class="location-description">
@@ -195,6 +256,70 @@ const heroSlides = [
         <div class="highlight-box" style={`background-image: url(${quieteBg.src});`}>
           <div class="highlight-overlay"></div>
           <p class="quote">"True luxury is not material: it is taking care of yourself and gifting yourself a space of pure quiet."</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sezione Gift Card -->
+    <section class="section gift-cards-section">
+      <div class="container text-center">
+        <span class="sub-badge">Gift Ideas</span>
+        <h2 class="section-title-gold">Ayuwellness Gift Cards</h2>
+        <p class="section-subtitle">Choose your preferred voucher and open it directly in the WhatsApp catalog to order.</p>
+
+        <div class="cards-grid">
+          {giftCards.map((card) => (
+            <article class="gift-card">
+              <div class="gift-card-media" style={`background-image: url(${card.image});`}>
+                <div class="gift-card-overlay"></div>
+                <div class="gift-card-media-content">
+                  <span class="gift-card-price">{card.price}</span>
+                  <h3>{card.title}</h3>
+                </div>
+              </div>
+              <div class="gift-card-body">
+                <p>{card.subtitle}</p>
+                <a
+                  href={card.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-primary gift-card-btn"
+                >
+                  {card.cta}
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Automatic Review Carousel -->
+    <section class="reviews-section bg-light">
+      <div class="container">
+        <div class="reviews-header">
+          <span class="sub-badge">Testimonials</span>
+          <h2 class="section-title-gold">Words from Our Guests</h2>
+          <p class="section-subtitle">The warmth and trust of those who chose our wellness rituals.</p>
+        </div>
+      </div>
+
+      <div class="carousel-container">
+        <div class="carousel-track">
+          {duplicatedReviews.map((review) => (
+            <div class="review-card">
+              <div class="stars">
+                {Array.from({ length: review.rating }).map(() => (
+                  <span class="star">★</span>
+                ))}
+              </div>
+              <p class="review-text">"{review.text}"</p>
+              <div class="review-author">
+                <strong>{review.name}</strong>
+                <span class="google-badge">Google Review</span>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>
@@ -702,10 +827,209 @@ const heroSlides = [
     font-family: 'Outfit', sans-serif;
   }
 
+  /* SEZIONE GIFT CARD */
+  .gift-cards-section {
+    background-color: #ffffff;
+  }
+
+  .gift-card {
+    background-color: #F4EFEA;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .gift-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.1);
+  }
+
+  .gift-card-media {
+    position: relative;
+    min-height: 185px;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: flex-end;
+    padding: 1.75rem;
+  }
+
+  .gift-card-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.25) 100%);
+    z-index: 1;
+  }
+
+  .gift-card-media-content {
+    position: relative;
+    z-index: 2;
+    text-align: left;
+  }
+
+  .gift-card-price {
+    display: inline-block;
+    background-color: #c4a724;
+    color: #ffffff;
+    font-size: 0.9rem;
+    font-weight: 700;
+    padding: 0.25rem 0.75rem;
+    border-radius: 4px;
+    margin-bottom: 0.6rem;
+    font-family: 'Montserrat', sans-serif;
+  }
+
+  .gift-card-media h3 {
+    color: #ffffff;
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 0;
+    font-family: 'Outfit', sans-serif;
+  }
+
+  .gift-card-body {
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex: 1;
+    gap: 1.5rem;
+  }
+
+  .gift-card-body p {
+    color: #2c2c2c;
+    font-size: 0.95rem;
+    font-weight: 500;
+    line-height: 1.6;
+    margin: 0;
+    font-family: 'Montserrat', sans-serif;
+  }
+
+  .gift-card-btn {
+    width: 100%;
+    box-sizing: border-box;
+    text-align: center;
+  }
+
+  /* SEZIONE GIOSTRA RECENSIONI GOOGLE (AUTOMATICA) */
+  .reviews-section {
+    padding: 5rem 0 6rem 0;
+    overflow: hidden;
+  }
+
+  .reviews-header {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+
+  .reviews-header .section-title-gold {
+    margin-bottom: 0.75rem;
+  }
+
+  .reviews-header .section-subtitle {
+    margin-bottom: 0;
+  }
+
+  .carousel-container {
+    width: 100%;
+    position: relative;
+    display: flex;
+    overflow: hidden;
+    mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+  }
+
+  .carousel-track {
+    display: flex;
+    gap: 2.5rem;
+    width: max-content;
+    animation: scrollCarousel 35s linear infinite;
+  }
+
+  .carousel-container:hover .carousel-track {
+    animation-play-state: paused;
+  }
+
+  @keyframes scrollCarousel {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(calc(-50% - 1.25rem));
+    }
+  }
+
+  .review-card {
+    background-color: #ffffff;
+    padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(44, 42, 41, 0.05);
+    width: 380px;
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border: none !important;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+  }
+
+  .review-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 25px 50px rgba(196, 167, 36, 0.14);
+  }
+
+  .stars {
+    color: #c4a724;
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+    margin-bottom: 1rem;
+  }
+
+  .review-text {
+    font-family: var(--font-serif);
+    font-style: italic;
+    color: #2c2c2c;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+
+  .review-author {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid rgba(196, 167, 36, 0.2);
+    padding-top: 1rem;
+  }
+
+  .review-author strong {
+    color: #242424;
+    font-size: 0.95rem;
+    font-family: 'Montserrat', sans-serif;
+  }
+
+  .google-badge {
+    font-size: 0.75rem;
+    color: #6b6661;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 0.2rem;
+    font-family: 'Montserrat', sans-serif;
+  }
+
   @media (max-width: 900px) {
     .hero {
       min-height: 520px;
       padding: 5rem 0;
+    }
+    .review-card {
+      width: 300px;
+      padding: 2rem;
+    }
+    .carousel-track {
+      animation-duration: 25s;
     }
   }
 
