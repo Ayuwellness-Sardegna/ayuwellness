@@ -177,24 +177,23 @@ const currentPath = Astro.url.pathname;
     });
   }
 
-  let lastScrollY = window.scrollY;
   let ticking = false;
+  let isScrolled = false;
 
   window.addEventListener('scroll', () => {
-    lastScrollY = window.scrollY;
     if (!ticking) {
       window.requestAnimationFrame(() => {
-        if (lastScrollY > 150) {
-          header?.classList.add('scrolled');
-        } 
-        else if (lastScrollY < 250) {
-          header?.classList.remove('scrolled');
+        const y = window.scrollY;
+        const shouldBeScrolled = isScrolled ? y >= 250 : y > 150;
+        if (shouldBeScrolled !== isScrolled) {
+          isScrolled = shouldBeScrolled;
+          header?.classList.toggle('scrolled', isScrolled);
         }
         ticking = false;
       });
       ticking = true;
     }
-  });
+  }, { passive: true });
 </script>
 
 <style>
