@@ -2,7 +2,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://ayuwellness.davidescarpa.com',
+  site: 'https://ayuwellness.it',
   integrations: [sitemap()],
   build: {
     inlineStylesheets: 'always'
