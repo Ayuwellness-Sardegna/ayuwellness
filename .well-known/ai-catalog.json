@@ -1,11 +1,13 @@
 {
-  "name": "Ayuwellness",
-  "description": "Trattamenti olistici e benessere tra Cagliari e Villasimius",
-  "url": "https://ayuwellness.it",
-  "resources": [
-    {
-      "name": "Home",
-      "url": "https://ayuwellness.it/"
-    }
+  "@context": "https://agenticresourcediscovery.org/context/v1",
+  "identifier": "urn:air:ayuwellness.it:site:main",
+  "displayName": "Ayuwellness",
+  "type": "text/html",
+  "url": "https://ayuwellness.it/",
+  "description": "Trattamenti olistici e benessere ayurvedico tra Cagliari e Villasimius.",
+  "representativeQueries": [
+    "trattamenti ayurvedici a Cagliari",
+    "benessere olistico a Villasimius",
+    "contatti e informazioni Ayuwellness"
   ]
 }
