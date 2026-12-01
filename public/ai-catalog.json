@@ -1,0 +1,11 @@
+{
+  "name": "Ayuwellness",
+  "description": "Trattamenti olistici e benessere tra Cagliari e Villasimius",
+  "url": "https://ayuwellness.it",
+  "resources": [
+    {
+      "name": "Home",
+      "url": "https://ayuwellness.it/"
+    }
+  ]
+}
