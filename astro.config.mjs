@@ -4,6 +4,9 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://ayuwellness.davidescarpa.com',
   integrations: [sitemap()],
+  build: {
+    inlineStylesheets: 'always'
+  },
   i18n: {
     defaultLocale: 'it',
     locales: ['it', 'en', 'de', 'fr'],
