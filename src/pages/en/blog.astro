@@ -32,7 +32,7 @@ const posts = [
 >
   <Header />
 
-  <main>
+  <main class="blog-page-main">
     <section class="page-header">
       <div class="container">
         <span class="sub-badge">Tips & Insights</span>
@@ -67,34 +67,22 @@ const posts = [
 </Layout>
 
 <style>
-  main {
-    background-color: #ffffff !important;
-  }
-
   .page-header {
     padding: 5rem 0 3rem 0;
     text-align: center;
     background-color: transparent;
   }
 
-  .sub-badge {
-    display: inline-block;
-    text-transform: uppercase;
-    font-size: 0.75rem;
-    letter-spacing: 2px;
-    color: var(--accent);
-    margin-bottom: 1rem;
-    font-weight: 600;
-  }
-
   .page-header h1 {
     font-size: clamp(2.5rem, 4vw, 3rem);
     margin-bottom: 0.5rem;
     color: #c4a724 !important;
+    font-family: 'Outfit', var(--font-serif);
+    font-weight: 700;
   }
 
   .subtitle {
-    color: var(--text-muted);
+    color: var(--text-main);
     font-size: 1.1rem;
   }
 
@@ -116,14 +104,14 @@ const posts = [
   }
 
   .blog-card {
-    background-color: #faf8f5;
+    background-color: var(--accent-light);
     padding: 2.5rem;
     border-radius: 20px;
     box-shadow: 0 20px 40px rgba(44, 42, 41, 0.04);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    border: none !important;
+    border: none;
   }
 
   .blog-meta {
@@ -137,12 +125,12 @@ const posts = [
   .blog-category {
     text-transform: uppercase;
     letter-spacing: 1px;
-    color: var(--accent);
-    font-weight: 600;
+    color: #7d660c;
+    font-weight: 700;
   }
 
   .blog-date {
-    color: var(--text-muted);
+    color: var(--text-main);
   }
 
   .blog-card h2 {
@@ -150,30 +138,38 @@ const posts = [
     margin-bottom: 1rem;
     color: var(--text-main);
     line-height: 1.4;
+    font-family: 'Outfit', var(--font-serif);
+    font-weight: 700;
   }
 
   .blog-card p {
-    color: var(--text-muted);
+    color: var(--text-main);
     font-size: 0.95rem;
     line-height: 1.6;
     margin-bottom: 2rem;
   }
 
   .blog-footer {
-    border-top: 1px solid rgba(196, 167, 36, 0.15);
+    border-top: 1px solid rgba(196, 167, 36, 0.25);
     padding-top: 1.25rem;
     margin-top: auto;
   }
 
   .read-more {
     color: var(--text-main);
-    font-weight: 600;
+    font-weight: 700;
     font-size: 0.9rem;
     transition: color 0.2s ease;
   }
 
   .blog-card:hover .read-more {
-    color: var(--accent);
+    color: #7d660c;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .read-more {
+      transition: none;
+    }
   }
 
   @media (max-width: 768px) {

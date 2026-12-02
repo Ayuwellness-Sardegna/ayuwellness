@@ -71,7 +71,7 @@ const galleryItems = [
 >
   <Header />
 
-  <main>
+  <main gallery-page-main>
     <section class="page-header">
       <div class="container">
         <span class="sub-badge">Atmosphère & Espaces</span>
@@ -241,34 +241,22 @@ const galleryItems = [
 </script>
 
 <style>
-  main {
-    background-color: #ffffff !important;
-  }
-
   .page-header {
     padding: 5rem 0 2.5rem 0;
     text-align: center;
     background-color: transparent;
   }
 
-  .sub-badge {
-    display: inline-block;
-    text-transform: uppercase;
-    font-size: 0.75rem;
-    letter-spacing: 2px;
-    color: var(--accent, #c4a724);
-    margin-bottom: 0.75rem;
-    font-weight: 600;
-  }
-
   .page-header h1 {
     font-size: clamp(2.5rem, 4vw, 3rem);
     margin-bottom: 0.5rem;
     color: #c4a724 !important;
+    font-family: 'Outfit', var(--font-serif);
+    font-weight: 700;
   }
 
   .subtitle {
-    color: var(--text-muted, #57534e);
+    color: var(--text-main);
     font-size: 1.05rem;
     margin: 0;
   }
@@ -291,15 +279,18 @@ const galleryItems = [
     font-size: clamp(1.75rem, 3vw, 2.25rem);
     color: #c4a724 !important;
     margin-bottom: 0.5rem;
+    font-family: 'Outfit', var(--font-serif);
+    font-weight: 700;
   }
 
   .channel-link {
-    color: #c4a724;
+    color: #7d660c;
     font-weight: 700;
     text-decoration: none;
   }
 
-  .channel-link:hover {
+  .channel-link:hover,
+  .channel-link:focus {
     text-decoration: underline;
   }
 
@@ -309,7 +300,7 @@ const galleryItems = [
     padding: 0 1.5rem;
   }
 
-  /* GRILLE VIDÉOS YOUTUBE */
+  /* GRIGLIA VIDEO YOUTUBE */
   .videos-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
@@ -317,10 +308,10 @@ const galleryItems = [
   }
 
   .video-card {
-    background-color: #faf8f5;
+    background-color: var(--accent-light);
     border-radius: 20px;
     overflow: hidden;
-    border: none !important;
+    border: none;
     box-shadow: 0 20px 40px rgba(44, 42, 41, 0.04);
     transition: transform 0.3s ease;
     display: flex;
@@ -356,19 +347,19 @@ const galleryItems = [
     font-size: 0.75rem;
     text-transform: uppercase;
     letter-spacing: 1.5px;
-    color: var(--accent, #c4a724);
-    font-weight: 600;
+    color: #7d660c;
+    font-weight: 700;
     margin-bottom: 0.5rem;
   }
 
   .gallery-title {
     font-family: var(--font-serif);
     font-size: 1.2rem;
-    color: var(--text-main, #242424);
+    color: var(--text-main);
     margin: 0;
   }
 
-  /* GRILLE PHOTO */
+  /* GRIGLIA FOTOGRAFICA PULITA */
   .photo-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -383,7 +374,7 @@ const galleryItems = [
     border-radius: 18px;
     overflow: hidden;
     aspect-ratio: 4 / 3;
-    background-color: #faf8f5;
+    background-color: var(--accent-light);
     box-shadow: 0 16px 32px rgba(44, 42, 41, 0.06);
     cursor: pointer;
     display: block;
@@ -434,7 +425,7 @@ const galleryItems = [
     transform: scale(1.06);
   }
 
-  /* LIGHTBOX PLEIN ÉCRAN */
+  /* LIGHTBOX A SCHERMO INTERO */
   .lightbox {
     position: fixed;
     inset: 0;
@@ -538,6 +529,18 @@ const galleryItems = [
 
   .lightbox-next {
     right: 1.25rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .video-card,
+    .photo-tile,
+    .photo-tile img,
+    .photo-zoom-badge,
+    .lightbox,
+    .lightbox-close,
+    .lightbox-nav {
+      transition: none;
+    }
   }
 
   @media (max-width: 960px) {

@@ -11,7 +11,7 @@ import MobileActionBar from '../../components/MobileActionBar.astro';
 >
   <Header />
 
-  <main>
+  <main class="contacts-page-main">
     <section class="page-header">
       <div class="container">
         <span class="sub-badge">Let's talk about wellness</span>
@@ -78,10 +78,10 @@ import MobileActionBar from '../../components/MobileActionBar.astro';
           <h3>Book Now</h3>
           <p>The fastest way to arrange the date and time of your treatment is to call directly or send us a message.</p>
           <div class="buttons-stack">
-            <a href="tel:+393270567128" class="btn-primary">
+            <a href="tel:+393270567128" class="btn-primary btn-equal btn-contact-equal">
               Call <span class="phone-number">+39 327 056 7128</span>
             </a>
-            <a href="https://wa.me/393270567128" target="_blank" rel="noopener noreferrer" class="btn-whatsapp">Chat on WhatsApp</a>
+            <a href="https://wa.me/393270567128" target="_blank" rel="noopener noreferrer" class="btn-primary btn-equal btn-contact-equal">Chat on WhatsApp</a>
           </div>
         </div>
 
@@ -94,35 +94,22 @@ import MobileActionBar from '../../components/MobileActionBar.astro';
 </Layout>
 
 <style>
-  main {
-    background-color: #ffffff !important;
-  }
-
   .page-header {
     padding: 5rem 0 3rem 0;
-
     text-align: center;
     background-color: transparent;
-  }
-
-  .sub-badge {
-    display: inline-block;
-    text-transform: uppercase;
-    font-size: 0.75rem;
-    letter-spacing: 2px;
-    color: var(--accent);
-    margin-bottom: 1rem;
-    font-weight: 600;
   }
 
   .page-header h1 {
     font-size: clamp(2.5rem, 4vw, 3rem);
     margin-bottom: 0.5rem;
     color: #c4a724 !important;
+    font-family: 'Outfit', var(--font-serif);
+    font-weight: 700;
   }
 
   .subtitle {
-    color: var(--text-muted);
+    color: var(--text-main);
     font-size: 1.1rem;
   }
 
@@ -147,10 +134,12 @@ import MobileActionBar from '../../components/MobileActionBar.astro';
     font-size: 2rem;
     margin-bottom: 1rem;
     color: #c4a724 !important;
+    font-family: 'Outfit', var(--font-serif);
+    font-weight: 700;
   }
 
   .contact-info > p {
-    color: var(--text-muted);
+    color: var(--text-main);
     margin-bottom: 2.5rem;
     font-size: 1.05rem;
   }
@@ -163,11 +152,11 @@ import MobileActionBar from '../../components/MobileActionBar.astro';
   }
 
   .info-card {
-    background-color: #faf8f5;
+    background-color: var(--accent-light);
     padding: 2.5rem;
     border-radius: 20px;
     box-shadow: 0 20px 40px rgba(44, 42, 41, 0.04);
-    border: none !important;
+    border: none;
     display: flex;
     flex-direction: column;
   }
@@ -180,11 +169,13 @@ import MobileActionBar from '../../components/MobileActionBar.astro';
     font-size: 1.25rem;
     margin-bottom: 0.5rem;
     color: var(--text-main);
+    font-family: 'Outfit', var(--font-serif);
+    font-weight: 700;
   }
 
   .card-header-content p {
     margin: 0;
-    color: var(--text-muted);
+    color: var(--text-main);
     font-size: 0.95rem;
   }
 
@@ -192,7 +183,7 @@ import MobileActionBar from '../../components/MobileActionBar.astro';
     margin-top: auto;
     border-radius: 12px;
     overflow: hidden;
-    border: none !important;
+    border: none;
   }
 
   .contact-cta-box {
@@ -203,18 +194,20 @@ import MobileActionBar from '../../components/MobileActionBar.astro';
     max-width: 800px;
     margin: 2rem auto 0 auto;
     width: 100%;
-    border: none !important;
-    box-shadow: none !important;
+    border: none;
+    box-shadow: none;
   }
 
   .contact-cta-box h3 {
     font-size: 1.8rem;
     margin-bottom: 1rem;
     color: var(--text-main);
+    font-family: 'Outfit', var(--font-serif);
+    font-weight: 700;
   }
 
   .contact-cta-box p {
-    color: var(--text-muted);
+    color: var(--text-main);
     margin-bottom: 2rem;
     font-size: 1.1rem;
     max-width: 600px;
@@ -225,55 +218,82 @@ import MobileActionBar from '../../components/MobileActionBar.astro';
   .buttons-stack {
     display: flex;
     justify-content: center;
+    align-items: stretch;
     gap: 1.5rem;
+    max-width: 680px;
+    margin: 0 auto;
   }
 
-  .btn-primary, .btn-whatsapp {
-    padding: 0.9rem 2.5rem;
-    border-radius: 30px;
+  .btn-contact-equal {
+    flex: 1 1 0;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    min-height: 54px;
+    padding: 0.9rem 1.75rem;
+    border-radius: 4px;
     text-decoration: none;
-    font-weight: 500;
+    font-weight: 700;
+    font-family: 'Outfit', var(--font-sans);
     letter-spacing: 0.5px;
-    display: inline-block;
-    transition: transform 0.2s ease;
-  }
-
-  .btn-primary:hover, .btn-whatsapp:hover {
-    transform: translateY(-2px);
-  }
-
-  .btn-primary {
-    background-color: var(--accent);
-    color: #fff;
-    box-shadow: 0 4px 15px rgba(163, 139, 116, 0.2);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    white-space: nowrap;
+    box-sizing: border-box;
   }
 
   .btn-whatsapp {
     background-color: #25D366;
-    color: #fff;
+    color: #141414;
     box-shadow: 0 4px 15px rgba(37, 211, 102, 0.2);
+    transition: transform 0.2s ease, background-color 0.2s ease;
+  }
+
+  .btn-whatsapp:hover,
+  .btn-whatsapp:focus {
+    background-color: #20bd5a;
+    transform: translateY(-2px);
   }
 
   .phone-number {
     display: inline;
+    margin-left: 0.35rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn-whatsapp {
+      transition: none;
+    }
   }
 
   @media (max-width: 900px) {
     .maps-grid {
       grid-template-columns: 1fr;
     }
+
     .buttons-stack {
       flex-direction: column;
+      align-items: center;
       gap: 1rem;
+      max-width: 340px;
     }
+
+    .btn-contact-equal {
+      flex: none;
+      width: 100%;
+    }
+
     .map-container iframe {
       height: 280px;
     }
-    .btn-primary .phone-number {
-      display: block;
-      margin-top: 0.2rem;
-      font-size: 1.05rem;
-      letter-spacing: 1px;
+  }
+
+  @media (max-width: 380px) {
+    .btn-contact-equal {
+      font-size: 0.92rem;
+      padding: 0.85rem 1rem;
     }
   }
 </style>

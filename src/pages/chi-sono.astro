@@ -13,7 +13,7 @@ import filosofiaBg from '../assets/evento.webp';
 >
   <Header />
 
-  <main>
+  <main class="about-page-main">
     <section class="page-header">
       <div class="container">
         <span class="sub-badge">Mi presento</span>
@@ -23,9 +23,9 @@ import filosofiaBg from '../assets/evento.webp';
     </section>
 
     <section class="section">
-      <div class="container grid-2">
+      <div class="container bio-grid">
         <div class="bio-content">
-          <h2>Oltre dieci anni di esperienza al servizio del benessere</h2>
+          <h2 class="section-title-gold">Oltre dieci anni di esperienza al servizio del benessere</h2>
           <p>
             Il mio percorso nel mondo del benessere nasce dalla profonda convinzione che il corpo e la mente siano un tutt'uno in costante dialogo. Per prendersi cura dell'individuo in modo autentico è necessario unire la sensibilità all'ascolto con una solida preparazione tecnica.
           </p>
@@ -61,156 +61,11 @@ import filosofiaBg from '../assets/evento.webp';
 </Layout>
 
 <style>
-  /* SFONDO BIANCO PURO PER LA PAGINA */
-  main {
-    background-color: #ffffff !important;
+  .about-page-main {
+    background-color: var(--bg-color);
   }
 
-  .page-header {
-    padding: 5rem 0 3rem 0;
-    text-align: center;
-    background-color: transparent;
-  }
-
-  .sub-badge {
-    display: inline-block;
-    text-transform: uppercase;
-    font-size: 0.75rem;
-    letter-spacing: 2px;
-    color: var(--accent);
-    margin-bottom: 1rem;
-    font-weight: 600;
-  }
-
-  /* TITOLO PRINCIPALE CON IL COLORE #c4a724 */
   .page-header h1 {
-    font-size: clamp(2.5rem, 4vw, 3rem);
-    margin-bottom: 0.5rem;
     color: #c4a724 !important;
-  }
-
-  .subtitle {
-    color: var(--text-muted);
-    font-size: 1.1rem;
-  }
-
-  .section {
-    padding: 4rem 0 6rem 0;
-    background-color: transparent;
-  }
-
-  .container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 1.5rem;
-  }
-
-  .grid-2 {
-    display: grid;
-    grid-template-columns: 1.2fr 0.8fr;
-    gap: 4rem;
-    align-items: stretch;
-  }
-
-  /* TITOLI INTERNI CON IL COLORE #c4a724 */
-  .bio-content h2 {
-    font-size: 2rem;
-    margin-bottom: 1.5rem;
-    color: #c4a724 !important;
-  }
-
-  .bio-content p {
-    color: var(--text-muted);
-    margin-bottom: 1.25rem;
-    line-height: 1.8;
-  }
-
-  /* BOX QUALIFICHE COORDINATO E SENZA BORDI */
-  .qualifiche-box {
-    margin-top: 2.5rem;
-    background-color: var(--accent-light);
-    padding: 2.5rem;
-    border-radius: 20px;
-    border: none !important;
-    box-shadow: none !important;
-  }
-
-  .qualifiche-box h3 {
-    font-size: 1.2rem;
-    margin-bottom: 1rem;
-    color: var(--text-main);
-  }
-
-  .qualifiche-box ul {
-    margin: 0;
-    padding-left: 1.25rem;
-    color: var(--text-muted);
-  }
-
-  .qualifiche-box li {
-    margin-bottom: 0.5rem;
-    font-size: 0.95rem;
-  }
-
-  /* CARD FILOSOFIA CON ANGOLI ARROTONDATI E OMBRA SOFFICE */
-  .mission-card {
-    position: relative;
-    background-size: cover;
-    background-position: center;
-    color: #fff;
-    padding: 3rem;
-    border-radius: 20px;
-    box-shadow: 0 20px 40px rgba(44, 42, 41, 0.06);
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    min-height: 100%;
-    border: none !important;
-  }
-
-  .mission-overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(44, 42, 41, 0.55);
-    z-index: 1;
-  }
-
-  .mission-content {
-    position: relative;
-    z-index: 2;
-    width: 100%;
-  }
-
-  .mission-card h3 {
-    color: #c4a724;
-    font-size: 1.25rem;
-    margin-bottom: 1.5rem;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-  }
-
-  .quote {
-    font-family: var(--font-serif);
-    font-size: 1.25rem;
-    font-style: italic;
-    line-height: 1.6;
-    margin-bottom: 0;
-    color: #fcfbfa;
-  }
-
-  @media (max-width: 900px) {
-    .grid-2 {
-      grid-template-columns: 1fr;
-      gap: 2.5rem;
-    }
-    .mission-card {
-      min-height: 350px;
-    }
   }
 </style>
