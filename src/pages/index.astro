@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro'; 
 import Footer from '../components/Footer.astro';
 import MobileActionBar from '../components/MobileActionBar.astro';
+import PromoNatalePopup from '../components/PromoNatalePopup.astro';
 
 import carosello1 from '../assets/carosello1.webp';
 import carosello2 from '../assets/carosello2.webp';
@@ -19,6 +20,7 @@ import quieteBg from '../assets/quiete.webp';
 import gcGoldenBg from '../assets/GCgolden.webp';
 import gcPlatinumBg from '../assets/GCplatinum.webp';
 import gcLuxuryBg from '../assets/GCluxury.webp';
+import promoImg from '../assets/promo-natale.webp';
 
 // Calcolo della stagione (Maggio = 4, Settembre = 8)
 const currentMonth = new Date().getMonth();
@@ -379,6 +381,12 @@ const duplicatedReviews = [...reviews, ...reviews];
 
   <Footer />
   <MobileActionBar lang="it" />
+  <PromoNatalePopup
+    href="/natale"
+    delayMs={2500}
+    image={promoImg.src}
+    imageAlt="Promozione Gift Card Natale Ayuwellness Cagliari"
+  />
 </Layout>
 
 <script>

@@ -1,0 +1,159 @@
+---
+interface Props {
+  href?: string;
+  delayMs?: number;
+  image?: string;
+  imageAlt?: string;
+  expiresAt?: string;
+}
+
+const {
+  href = "/natale",
+  delayMs = 2500,
+  image = "",
+  imageAlt = "Promozione Gift Card Natale Ayuwellness Cagliari",
+  expiresAt = "2026-12-23T23:59:59.999",
+} = Astro.props;
+---
+
+<div
+  id="promo-natale-modal"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="promo-natale-title"
+  data-delay={delayMs}
+  data-expires-at={expiresAt}
+  style="display: none; position: fixed; inset: 0; z-index: 99999; align-items: center; justify-content: center; background: rgba(0, 0, 0, 0.65); padding: 1rem; backdrop-filter: blur(4px); overflow-y: auto;"
+>
+  <div
+    style="position: relative; width: 100%; max-width: 28rem; overflow: hidden; border-radius: 1rem; background: #ffffff; color: #292524; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35); text-align: center;"
+  >
+    <button
+      id="promo-natale-close"
+      type="button"
+      aria-label="Chiudi finestra promozionale"
+      style="position: absolute; top: 0.75rem; right: 0.75rem; z-index: 2; display: flex; height: 2.25rem; width: 2.25rem; cursor: pointer; align-items: center; justify-content: center; border-radius: 9999px; border: none; background: rgba(255, 255, 255, 0.94); color: #292524; font-size: 1rem; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);"
+    >
+      ✕
+    </button>
+
+    {image && (
+      <div style="width: 100%; padding: 1rem 1rem 0.25rem 1rem; background: #ffffff; display: flex; align-items: center; justify-content: center;">
+        <img
+          src={image}
+          alt={imageAlt}
+          style="display: block; width: 100%; max-height: 14rem; object-fit: contain; border-radius: 0.75rem;"
+        />
+      </div>
+    )}
+
+    <div style="padding: 1.25rem 1.5rem 1.5rem 1.5rem; display: flex; flex-direction: column; align-items: center;">
+      <span class="sub-badge" style="margin: 0 auto 0.5rem auto; display: inline-block; text-align: center;">
+        Speciale Natale
+      </span>
+
+      <h2 id="promo-natale-title" class="section-title-gold" style="text-align: center; margin-top: 0.25rem; width: 100%;">
+        Regala Benessere a Natale
+      </h2>
+
+      <p style="margin-top: 0.5rem; max-width: 24rem; font-size: 0.875rem; line-height: 1.6; color: #57534e; text-align: center;">
+        Scopri le <strong>Gift Card massaggi ayurvedici</strong> di Ayuwellness: disponibili in formato digitale o cartaceo, in regalo l'esclusiva tazza Ayuwellness.<br />
+        <strong>Promo valida fino al 23 dicembre 2026!</strong>
+      </p>
+
+      <div style="margin-top: 1.5rem; width: 100%; display: flex; align-items: center; justify-content: center; gap: 0.75rem;">
+        <button
+          id="promo-natale-later"
+          type="button"
+          style="cursor: pointer; border-radius: 0.75rem; border: none; background: transparent; padding: 0.75rem 1rem; font-size: 0.875rem; font-weight: 500; color: #57534e;"
+        >
+          Più tardi
+        </button>
+
+        <a
+          href={href}
+          class="btn-primary btn-equal"
+          style="flex: 1; text-align: center; text-decoration: none;"
+        >
+          Scopri la promo
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  (() => {
+    const STORAGE_KEY = "ayuwellness_promo_natale_closed_v1";
+
+    const initPromoNatale = () => {
+      const modal = document.getElementById("promo-natale-modal");
+      const closeBtn = document.getElementById("promo-natale-close");
+      const laterBtn = document.getElementById("promo-natale-later");
+
+      if (!modal || !closeBtn) return;
+
+      const expiresAtAttr = modal.getAttribute("data-expires-at");
+      if (expiresAtAttr) {
+        const expirationTime = Date.parse(expiresAtAttr);
+        if (!Number.isNaN(expirationTime) && Date.now() > expirationTime) {
+          return;
+        }
+      }
+
+      let alreadyClosed = false;
+      try {
+        alreadyClosed = sessionStorage.getItem(STORAGE_KEY) === "1";
+      } catch (_) {}
+
+      if (alreadyClosed) return;
+
+      const delay = Number(modal.getAttribute("data-delay")) || 2500;
+
+      const openModal = () => {
+        modal.style.display = "flex";
+      };
+
+      const closeModal = () => {
+        modal.style.display = "none";
+        try {
+          sessionStorage.setItem(STORAGE_KEY, "1");
+        } catch (_) {}
+      };
+
+      const timer = window.setTimeout(openModal, delay);
+
+      closeBtn.addEventListener("click", () => {
+        window.clearTimeout(timer);
+        closeModal();
+      });
+
+      if (laterBtn) {
+        laterBtn.addEventListener("click", () => {
+          window.clearTimeout(timer);
+          closeModal();
+        });
+      }
+
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) {
+          window.clearTimeout(timer);
+          closeModal();
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && modal.style.display === "flex") {
+          window.clearTimeout(timer);
+          closeModal();
+        }
+      });
+    };
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initPromoNatale);
+    } else {
+      initPromoNatale();
+    }
+  })();
+</script>
