@@ -23,49 +23,49 @@ const {
   aria-labelledby="promo-natale-title"
   data-delay={delayMs}
   data-expires-at={expiresAt}
-  style="display: none; position: fixed; inset: 0; z-index: 99999; align-items: center; justify-content: center; background: rgba(0, 0, 0, 0.65); padding: 1rem; backdrop-filter: blur(4px); overflow-y: auto;"
+  style="display: none; position: fixed; inset: 0; z-index: 99999; align-items: center; justify-content: center; background: rgba(0, 0, 0, 0.65); padding: 0.875rem; backdrop-filter: blur(4px); overflow-y: auto;"
 >
   <div
-    style="position: relative; width: 100%; max-width: 28rem; overflow: hidden; border-radius: 1rem; background: #ffffff; color: #292524; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35); text-align: center;"
+    style="position: relative; width: 100%; max-width: 24rem; overflow: hidden; border-radius: 1rem; background: #ffffff; color: #292524; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35); text-align: center;"
   >
     <button
       id="promo-natale-close"
       type="button"
       aria-label="Chiudi finestra promozionale"
-      style="position: absolute; top: 0.75rem; right: 0.75rem; z-index: 2; display: flex; height: 2.25rem; width: 2.25rem; cursor: pointer; align-items: center; justify-content: center; border-radius: 9999px; border: none; background: rgba(255, 255, 255, 0.94); color: #292524; font-size: 1rem; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);"
+      style="position: absolute; top: 0.625rem; right: 0.625rem; z-index: 2; display: flex; height: 2rem; width: 2rem; cursor: pointer; align-items: center; justify-content: center; border-radius: 9999px; border: none; background: rgba(255, 255, 255, 0.94); color: #292524; font-size: 0.95rem; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);"
     >
       ✕
     </button>
 
     {image && (
-      <div style="width: 100%; padding: 1rem 1rem 0.25rem 1rem; background: #ffffff; display: flex; align-items: center; justify-content: center;">
+      <div style="width: 100%; padding: 0.75rem 0.75rem 0.125rem 0.75rem; background: #ffffff; display: flex; align-items: center; justify-content: center;">
         <img
           src={image}
           alt={imageAlt}
-          style="display: block; width: 100%; max-height: 14rem; object-fit: contain; border-radius: 0.75rem;"
+          style="display: block; width: 100%; max-height: 9.5rem; object-fit: contain; border-radius: 0.625rem;"
         />
       </div>
     )}
 
-    <div style="padding: 1.25rem 1.5rem 1.5rem 1.5rem; display: flex; flex-direction: column; align-items: center;">
-      <span class="sub-badge" style="margin: 0 auto 0.5rem auto; display: inline-block; text-align: center;">
+    <div style="padding: 0.875rem 1.25rem 1.125rem 1.25rem; display: flex; flex-direction: column; align-items: center;">
+      <span class="sub-badge" style="margin: 0 auto 0.25rem auto; display: inline-block; text-align: center; padding: 0.2rem 0.65rem; font-size: 0.7rem;">
         Speciale Natale
       </span>
 
-      <h2 id="promo-natale-title" class="section-title-gold" style="text-align: center; margin-top: 0.25rem; width: 100%;">
+      <h2 id="promo-natale-title" class="section-title-gold" style="text-align: center; margin: 0.15rem 0 0 0; width: 100%; font-size: 1.45rem; line-height: 1.15;">
         Regala Benessere a Natale
       </h2>
 
-      <p style="margin-top: 0.5rem; max-width: 24rem; font-size: 0.875rem; line-height: 1.6; color: #57534e; text-align: center;">
+      <p style="margin-top: 0.45rem; max-width: 21rem; font-size: 0.8125rem; line-height: 1.42; color: #57534e; text-align: center;">
         Scopri le <strong>Gift Card massaggi ayurvedici</strong> di Ayuwellness: disponibili in formato digitale o cartaceo, in regalo l'esclusiva tazza Ayuwellness.<br />
         <strong>Promo valida fino al 23 dicembre 2026!</strong>
       </p>
 
-      <div style="margin-top: 1.5rem; width: 100%; display: flex; align-items: center; justify-content: center; gap: 0.75rem;">
+      <div style="margin-top: 1rem; width: 100%; display: flex; align-items: center; justify-content: center; gap: 0.5rem;">
         <button
           id="promo-natale-later"
           type="button"
-          style="cursor: pointer; border-radius: 0.75rem; border: none; background: transparent; padding: 0.75rem 1rem; font-size: 0.875rem; font-weight: 500; color: #57534e;"
+          style="cursor: pointer; border-radius: 0.75rem; border: none; background: transparent; padding: 0.6rem 0.75rem; font-size: 0.8125rem; font-weight: 500; color: #57534e;"
         >
           Più tardi
         </button>
@@ -73,7 +73,7 @@ const {
         <a
           href={href}
           class="btn-primary btn-equal"
-          style="flex: 1; text-align: center; text-decoration: none;"
+          style="flex: 1; text-align: center; text-decoration: none; padding: 0.65rem 1rem; font-size: 0.875rem;"
         >
           Scopri la promo
         </a>
@@ -98,6 +98,7 @@ const {
         const expirationTime = Date.parse(expiresAtAttr);
         if (!Number.isNaN(expirationTime) && Date.now() > expirationTime) {
           return;
+
         }
       }
 
