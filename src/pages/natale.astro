@@ -7,7 +7,7 @@ const whatsappNumber = "393270567128";
 const catalogUrl = `https://wa.me/c/${whatsappNumber}`;
 
 const directChatUrl = `https://api.whatsapp.com/send?phone=${whatsappNumber}&text=${encodeURIComponent(
-  "Ciao! Non so quale trattamento scegliere per la Gift Card di Natale, mi aiutate?"
+  "Ciao! Non so quale trattamento scegliere per la Gift Card di Natale, cosa mi consigli?"
 )}`;
 ---
 
@@ -156,7 +156,7 @@ const directChatUrl = `https://api.whatsapp.com/send?phone=${whatsappNumber}&tex
         btn.addEventListener('click', (e) => {
           if (typeof gtag === 'function') {
             gtag('event', 'conversion', {
-              send_to: 'AW-XXXXXXXXX/YYYYYYYYYYYYYYYYYYY',
+              send_to: 'AW-18629586838/nCb5CP2f4codEJbfo7NF',
             });
           }
 
@@ -165,7 +165,10 @@ const directChatUrl = `https://api.whatsapp.com/send?phone=${whatsappNumber}&tex
             if (!httpsUrl) return;
             const appUrl = httpsUrl.replace('https://api.whatsapp.com/send', 'whatsapp://send');
             e.preventDefault();
-            window.open(appUrl, '_blank', 'noopener,noreferrer');
+            const popup = window.open(appUrl, '_blank', 'noopener,noreferrer');
+            if (!popup) {
+              window.open(httpsUrl, '_blank', 'noopener,noreferrer');
+            }
           }
         });
       });
