@@ -85,13 +85,14 @@ const schemaOrg = {
     <meta property="twitter:image" content={new URL(image, Astro.url)} />
 	
 	<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-343202051"></script>
-<script>
+<script is:inline async src="https://www.googletagmanager.com/gtag/js?id=AW-343202051"></script>
+<script is:inline>
   window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
+  window.gtag = function(){ dataLayer.push(arguments); };
   gtag('js', new Date());
   gtag('config', 'AW-343202051');
 </script>
+
 
     <!-- Google Fonts: Outfit + Montserrat (non bloccante) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
